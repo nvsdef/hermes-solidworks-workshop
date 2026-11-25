@@ -1,0 +1,7 @@
+# Instructor-only notes (contain local paths)
+PROTOTYPE_LOG.md
+# SolidWorks files
+*.SLDPRT
+*.SLDASM
+*.SLDDRW
+~$*
