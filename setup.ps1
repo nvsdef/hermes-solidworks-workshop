@@ -6,7 +6,8 @@
   Into a profile:    ... .\setup.ps1 -Profile solidworks-workshop
   Check a model:     ... .\setup.ps1 -ModelUrl http://<GB10-IP>:8000
 
-  SolidPilot is deliberately NOT connected. Attendees do that in class (CONNECT_SOLIDWORKS.md).
+  SolidPilot is INSTALLED to C:\SolidPilot but not connected. Attendees connect it in class (CONNECT_SOLIDWORKS.md).
+  Put your pre-built SolidworksExecution bin\Debug files in .\solidpilot-bin\ so laptops don't need Visual Studio.
 #>
 param(
     [string]$Profile  = "",      # Hermes profile name; blank = HERMES_HOME or the default home
@@ -35,6 +36,32 @@ else {
     & ([scriptblock]::Create($text)) -NonInteractive
     $env:PATH = "$env:LOCALAPPDATA\hermes\bin;$env:PATH"
     Ok "Installed. Open a NEW PowerShell window afterwards."
+}
+
+# 2b. SolidPilot (installed here; attendees only CONNECT it in class)
+Step "SolidPilot at C:\SolidPilot"
+$SP = "C:\SolidPilot"
+if (-not (Get-Command python -ErrorAction SilentlyContinue)) {
+    winget install --id Python.Python.3.12 -e --accept-source-agreements --accept-package-agreements
+    $env:PATH = "$env:LOCALAPPDATA\Programs\Python\Python312;$env:LOCALAPPDATA\Programs\Python\Python312\Scripts;$env:PATH"
+}
+if (-not (Test-Path $SP)) {
+    git clone https://github.com/eyfel/mcp-server-solidworks $SP
+    $pin = "$Kit\solidpilot-bin\COMMIT.txt"
+    if (Test-Path $pin) { git -C $SP checkout (Get-Content $pin).Trim(); Ok "Pinned to the tested SolidPilot version" }
+}
+python -m pip install -r "$SP\adapters\claude\requirements.txt"
+Ok "Python adapter ready"
+$exeDir = "$SP\execution\solidworks\SolidworksExecution\bin\Debug"
+if (Test-Path "$exeDir\SolidworksExecution.exe") { Ok "Execution server already built" }
+elseif (Test-Path "$Kit\solidpilot-bin\SolidworksExecution.exe") {
+    New-Item -ItemType Directory -Force -Path $exeDir | Out-Null
+    Copy-Item "$Kit\solidpilot-bin\*" $exeDir -Recurse -Force
+    Ok "Copied pre-built execution server"
+} else {
+    $msb = "C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Current\Bin\MSBuild.exe"
+    if (Test-Path $msb) { & $msb "$SP\execution\solidworks\SolidworksExecution.sln" /t:Build /p:Configuration=Debug; Ok "Built execution server" }
+    else { Warn "No pre-built server in solidpilot-bin\ and no Visual Studio 2022. SolidPilot won't run on this laptop." }
 }
 
 # 3. Where Hermes reads its files

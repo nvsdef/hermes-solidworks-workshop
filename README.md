@@ -11,7 +11,7 @@ Options:
 - `-Profile <name>`: installs into a Hermes profile, e.g. `-Profile solidworks-workshop` for the desktop app.
 - `-ModelUrl http://<ip>:8000`: checks that the model server answers.
 
-SolidPilot is deliberately left out: attendees connect it themselves in class (`CONNECT_SOLIDWORKS.md`).
+The script installs SolidPilot to `C:\SolidPilot` but doesn't connect it. Attendees connect it themselves in class (`CONNECT_SOLIDWORKS.md`). SolidPilot's execution server has to be compiled once: build it on a machine with Visual Studio 2022, then put the contents of its `bin\Debug` folder in `solidpilot-bin\` here. Laptops then get the pre-built copy.
 
 ## What setup.ps1 does
 - Checks for SolidWorks 2026 (it does not install it, because it's licensed software).
