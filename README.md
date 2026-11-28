@@ -3,10 +3,15 @@
 Clone or copy this folder onto each laptop, then run in PowerShell:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\setup.ps1 -ModelUrl http://<GB10-IP>:8000
+powershell -ExecutionPolicy Bypass -File .\setup.ps1
 ```
 
-Add `-Instructor` on the demo laptop. SolidPilot is deliberately left out: attendees connect it themselves in class (`CONNECT_SOLIDWORKS.md`).
+Options:
+- `-Instructor`: also installs the example design standards.
+- `-Profile <name>`: installs into a Hermes profile, e.g. `-Profile solidworks-workshop` for the desktop app.
+- `-ModelUrl http://<ip>:8000`: checks that the model server answers.
+
+SolidPilot is deliberately left out: attendees connect it themselves in class (`CONNECT_SOLIDWORKS.md`).
 
 ## What setup.ps1 does
 - Checks for SolidWorks 2026 (it does not install it, because it's licensed software).
