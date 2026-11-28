@@ -35,4 +35,4 @@ SolidPilot is deliberately left out: attendees connect it themselves in class (`
 | `exercise/` | Handouts: skill template, example standards, add-on prompts |
 | `CONNECT_SOLIDWORKS.md` | The step attendees do in class |
 
-Before the workshop, fill in the SolidPilot command in `CONNECT_SOLIDWORKS.md`. It's the same command as the `solidpilot` entry in your Claude Desktop config.
+Before the workshop, fill in SolidPilot's launch command in `CONNECT_SOLIDWORKS.md`. It comes from SolidPilot's own install instructions.
