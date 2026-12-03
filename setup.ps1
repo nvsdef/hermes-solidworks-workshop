@@ -67,6 +67,7 @@ elseif (Test-Path "$Kit\solidpilot-bin\SolidworksExecution.exe") {
 # 3. Where Hermes reads its files
 if     ($Profile)         { $H = Join-Path $env:LOCALAPPDATA "hermes\profiles\$Profile" }
 elseif ($env:HERMES_HOME) { $H = $env:HERMES_HOME }
+elseif (Test-Path (Join-Path $env:LOCALAPPDATA "hermes\profiles\solidworks-workshop")) { $H = Join-Path $env:LOCALAPPDATA "hermes\profiles\solidworks-workshop" }
 else                      { $H = Join-Path $env:LOCALAPPDATA "hermes" }
 Step "Installing into $H"
 New-Item -ItemType Directory -Force -Path $H | Out-Null
