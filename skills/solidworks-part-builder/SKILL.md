@@ -32,6 +32,10 @@ the axis that plane faces.
 
 ## 3. Build in layers
 
+Start every build with `ensure_ready`, then `open_new_part`: every part gets its own new
+document. If `open_new_part` fails, SolidWorks probably needs its default part template set
+(a one-time step done in SolidWorks itself). Tell the user that instead of continuing.
+
 1. **Base:** the footprint on the Top Plane, extruded up.
 2. **Added bodies:** side profiles on the Front Plane, extruded mid_plane so the part stays symmetric. A boss that overlaps existing material simply merges with it.
 3. **Cuts:** bores and holes, each from the view where you see them as circles.
